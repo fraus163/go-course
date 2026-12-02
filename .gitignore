@@ -1,0 +1,6 @@
+.idea/
+*.iml
+
+*.exe
+.session.json
+*.db
