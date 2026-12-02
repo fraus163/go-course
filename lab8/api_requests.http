@@ -1,0 +1,88 @@
+### 1. Healthcheck
+GET http://localhost:8080/health
+
+### 2. Создание пользователя 1
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "Иван Иванов",
+  "email": "ivan@example.com",
+  "age": 25
+}
+
+### 3. Создание пользователя 2
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "Анна Смирнова",
+  "email": "anna@example.com",
+  "age": 30
+}
+
+### 4. Создание пользователя 3 (для проверки фильтрации)
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "Петр Иванов",
+  "email": "petr@example.com",
+  "age": 42
+}
+
+### 5. Попытка создать пользователя с дублирующимся email (ожидается 409 Conflict)
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "Клон Ивана",
+  "email": "ivan@example.com",
+  "age": 20
+}
+
+### 6. Попытка создать с невалидными данными (ожидается 422 Unprocessable Entity)
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "invalid-email-format",
+  "age": -5
+}
+
+### 7. Получение списка всех пользователей
+GET http://localhost:8080/users
+
+### 8. Пагинация: страница 1, лимит 2
+GET http://localhost:8080/users?page=1&limit=2
+
+### 9. Пагинация: страница 2, лимит 2
+GET http://localhost:8080/users?page=2&limit=2
+
+### 10. Фильтрация по имени (содержит "Иванов")
+GET http://localhost:8080/users?name=Иванов
+
+### 11. Фильтрация по диапазону возраста (от 24 до 35)
+GET http://localhost:8080/users?min_age=24&max_age=35
+
+### 12. Получение пользователя по ID
+GET http://localhost:8080/users/1
+
+### 13. Получение несуществующего пользователя (ожидается 404 Not Found)
+GET http://localhost:8080/users/9999
+
+### 14. Обновление пользователя (частичное)
+PUT http://localhost:8080/users/1
+Content-Type: application/json
+
+{
+  "name": "Иван Иванович Иванов",
+  "age": 26
+}
+
+### 15. Удаление пользователя
+DELETE http://localhost:8080/users/2
+
+### 16. Проверка, что удаленный пользователь больше не существует (ожидается 404 Not Found)
+GET http://localhost:8080/users/2
